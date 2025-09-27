@@ -1,6 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
+import os
 import logging
 
 from typing import List, Optional, Union, Any
@@ -33,7 +34,7 @@ from graphrag_toolkit.lexical_graph.indexing.build.null_builder import NullBuild
 from llama_index.core.node_parser import SentenceSplitter, NodeParser
 from llama_index.core.schema import BaseNode, NodeRelationship
 
-DEFAULT_EXTRACTION_DIR = 'output'
+DEFAULT_EXTRACTION_DIR = os.environ.get("DEFAULT_EXTRACTION_DIR", "output")
 
 logger = logging.getLogger(__name__)
 
